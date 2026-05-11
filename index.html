@@ -1,324 +1,440 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Oaf Public Inter College</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        
-        :root {
-            --primary: #1e40af;
-        }
-        
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        
-        .hero-bg {
-            background: linear-gradient(rgba(30, 64, 175, 0.75), rgba(30, 64, 175, 0.85)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
-        }
-        
-        .nav-link {
-            transition: all 0.3s ease;
-        }
-        
-        .nav-link:hover {
-            color: #3b82f6;
-            transform: translateY(-2px);
-        }
-        
-        .card-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-        }
-    </style>
-</head>
-<body class="bg-gray-50 text-gray-800">
-    <!-- Navbar -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-center py-4">
-                <!-- Logo -->
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 bg-blue-700 rounded-full flex items-center justify-center text-white text-2xl font-bold">
-                        O
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-bold text-blue-900">The Oaf Public</h1>
-                        <p class="text-xs text-gray-500 -mt-1">Inter College</p>
-                    </div>
-                </div>
 
-                <!-- Menu -->
-                <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
-                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600">About</a>
-                    <a href="#academics" class="nav-link text-gray-700 hover:text-blue-600">Academics</a>
-                    <a href="#facilities" class="nav-link text-gray-700 hover:text-blue-600">Facilities</a>
-                    <a href="#admissions" class="nav-link text-gray-700 hover:text-blue-600">Admissions</a>
-                    <a href="#gallery" class="nav-link text-gray-700 hover:text-blue-600">Gallery</a>
-                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
-                </div>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 
-                <div class="flex items-center gap-4">
-                    <button onclick="alert('Login portal coming soon!')" 
-                            class="px-5 py-2 text-sm font-semibold border border-blue-700 text-blue-700 rounded-full hover:bg-blue-700 hover:text-white transition">
-                        Student Login
-                    </button>
-                    <button class="md:hidden text-2xl">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                </div>
-            </div>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2e4a;
+    --gold: #c9962a;
+    --gold-light: #f5d98c;
+    --cream: #faf7f0;
+    --rust: #8b3a2a;
+    --text: #1e1e1e;
+    --muted: #5a5a5a;
+  }
+
+  body { font-family: 'Source Serif 4', serif; background: var(--cream); color: var(--text); }
+
+  /* NAV */
+  nav {
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 16px;
+    color: var(--gold);
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #fff; line-height: 1.2; }
+  .nav-logo-text small { display: block; font-size: 10px; font-weight: 400; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: #c8d3e0; font-size: 13px; text-decoration: none; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 2rem 3rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    min-height: 320px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 50%, rgba(201,150,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 80% 30%, rgba(201,150,42,0.05) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    margin-bottom: 1.2rem;
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 640px;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    color: #a8bdd0;
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 460px;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Source Serif 4', serif;
+    border: none; cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    padding: 10px 24px;
+    font-size: 13px;
+    font-family: 'Source Serif 4', serif;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: border-color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 22s linear infinite;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 1px;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: #fff;
+    border-bottom: 1px solid #e8e0d0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+  }
+  .stat-item {
+    padding: 1.4rem 1rem;
+    border-right: 1px solid #e8e0d0;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; display: block; }
+
+  /* SECTION */
+  .section { padding: 3rem 2rem; }
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+  .section-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-style: italic; margin-bottom: 8px; display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+  .section-line { width: 48px; height: 2px; background: var(--gold); margin: 12px auto 0; }
+
+  /* PROGRAMS */
+  .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .program-card {
+    background: #fff;
+    border: 1px solid #e8e0d0;
+    border-top: 3px solid var(--navy);
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    transition: border-top-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .program-card:hover { border-top-color: var(--gold); transform: translateY(-3px); }
+  .program-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .program-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .program-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* NOTICES */
+  .notices-bg { background: var(--navy); padding: 3rem 2rem; }
+  .notices-bg .section-tag { color: var(--gold-light); }
+  .notices-bg .section-title { color: #fff; }
+  .notices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 2rem; }
+  .notice-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,150,42,0.3);
+    padding: 1.2rem;
+    transition: background 0.2s;
+  }
+  .notice-card:hover { background: rgba(255,255,255,0.1); }
+  .notice-date { font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; display: block; }
+  .notice-title { font-family: 'Playfair Display', serif; font-size: 14px; color: #fff; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+  .notice-tag { display: inline-block; font-size: 10px; padding: 2px 8px; background: rgba(201,150,42,0.2); color: var(--gold-light); letter-spacing: 1px; }
+
+  /* GALLERY STRIP */
+  .gallery-strip { display: flex; gap: 8px; overflow-x: auto; padding: 0 2rem 2rem; scrollbar-width: none; }
+  .gallery-strip::-webkit-scrollbar { display: none; }
+  .gallery-cell {
+    flex-shrink: 0;
+    width: 160px; height: 110px;
+    background: var(--navy);
+    border: 1px solid #e8e0d0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+    font-size: 11px; color: #aaa;
+    font-style: italic;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-cell span { font-size: 28px; }
+  .gallery-cell p { font-size: 10px; color: rgba(255,255,255,0.4); }
+
+  /* ABOUT SPLIT */
+  .about-split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center;
+    max-width: 800px; margin: 0 auto;
+  }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 1rem; }
+  .about-text p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .about-values { display: flex; flex-direction: column; gap: 10px; }
+  .value-row { display: flex; align-items: flex-start; gap: 10px; }
+  .value-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .value-text strong { display: block; font-size: 13px; color: var(--navy); font-family: 'Playfair Display', serif; }
+  .value-text span { font-size: 12px; color: var(--muted); }
+  .about-crest {
+    width: 100%; aspect-ratio: 1;
+    max-width: 220px; margin: 0 auto;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    border: 3px solid var(--gold);
+    position: relative;
+  }
+  .crest-year { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .crest-initial {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900; color: #fff;
+    line-height: 1; text-shadow: 0 0 40px rgba(201,150,42,0.3);
+  }
+  .crest-motto { font-size: 10px; color: var(--gold-light); letter-spacing: 2px; font-style: italic; }
+
+  /* FOOTER */
+  footer {
+    background: #0f1e30;
+    color: #7a8fa3;
+    padding: 2rem;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+  footer strong { color: #fff; font-family: 'Playfair Display', serif; }
+  footer p { font-size: 12px; margin-top: 6px; line-height: 1.7; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 520px) {
+    .about-split { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">The OAF Public Inter College — official school website with programs, notices, and information</h2>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">O</div>
+    <div class="nav-logo-text">
+      The OAF Public Inter College
+      <small>Est. 1987 · Excellence in Education</small>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Admissions</a>
+    <a href="#">Academics</a>
+    <a href="#">Results</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    📢 &nbsp; Admission open for Session 2026–27 &nbsp;&nbsp;•&nbsp;&nbsp; Board Exam Results Class X &amp; XII declared — check notice board &nbsp;&nbsp;•&nbsp;&nbsp; Annual Sports Day: 20 May 2026 &nbsp;&nbsp;•&nbsp;&nbsp; Science Exhibition: 5 June 2026 &nbsp;&nbsp;•&nbsp;&nbsp; Scholarship applications invited from meritorious students &nbsp;&nbsp;•&nbsp;&nbsp; Parent–Teacher Meeting: 25 May 2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    📢 &nbsp; Admission open for Session 2026–27 &nbsp;&nbsp;•&nbsp;&nbsp; Board Exam Results Class X &amp; XII declared — check notice board &nbsp;&nbsp;•&nbsp;&nbsp; Annual Sports Day: 20 May 2026 &nbsp;&nbsp;•&nbsp;&nbsp; Science Exhibition: 5 June 2026 &nbsp;&nbsp;•&nbsp;&nbsp; Scholarship applications invited from meritorious students &nbsp;&nbsp;•&nbsp;&nbsp; Parent–Teacher Meeting: 25 May 2026 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Affiliated to U.P. Board of High School &amp; Intermediate Education</div>
+  <h1>Shaping Minds,<br><em>Building Tomorrow</em></h1>
+  <p>A tradition of academic excellence, character formation, and holistic development since 1987. Serving the community of Uttar Pradesh with dedication.</p>
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="sendPrompt('Tell me more about admissions at The OAF Public Inter College')">Apply for Admission ↗</button>
+    <button class="btn-outline" onclick="sendPrompt('What programs does The OAF Public Inter College offer?')">Explore Programs</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">37+</span><span class="stat-label">Years of Excellence</span></div>
+  <div class="stat-item"><span class="stat-num">1,800+</span><span class="stat-label">Enrolled Students</span></div>
+  <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Board Pass Rate</span></div>
+  <div class="stat-item"><span class="stat-num">80+</span><span class="stat-label">Qualified Faculty</span></div>
+</div>
+
+<!-- PROGRAMS -->
+<div class="section" style="background: var(--cream);">
+  <div class="section-header">
+    <span class="section-tag">What We Offer</span>
+    <div class="section-title">Academic Streams</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <span class="program-icon">🔬</span>
+      <div class="program-name">Science</div>
+      <div class="program-desc">Physics, Chemistry, Biology / Maths with English &amp; Hindi</div>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">📊</span>
+      <div class="program-name">Commerce</div>
+      <div class="program-desc">Accountancy, Business Studies, Economics &amp; Mathematics</div>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">📚</span>
+      <div class="program-name">Arts / Humanities</div>
+      <div class="program-desc">History, Civics, Geography, Hindi &amp; Sanskrit electives</div>
+    </div>
+    <div class="program-card">
+      <span class="program-icon">🖥️</span>
+      <div class="program-name">Vocational IT</div>
+      <div class="program-desc">Computer applications &amp; digital literacy for the modern age</div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICES -->
+<div class="notices-bg">
+  <div class="section-header">
+    <span class="section-tag">Latest Updates</span>
+    <div class="section-title" style="color:#fff;">Notice Board</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="notices-grid">
+    <div class="notice-card">
+      <span class="notice-date">10 May 2026</span>
+      <div class="notice-title">Admission Form 2026–27 Now Available at School Office</div>
+      <span class="notice-tag">ADMISSIONS</span>
+    </div>
+    <div class="notice-card">
+      <span class="notice-date">8 May 2026</span>
+      <div class="notice-title">Class XII Board Results — 94% Students Secured First Division</div>
+      <span class="notice-tag">RESULTS</span>
+    </div>
+    <div class="notice-card">
+      <span class="notice-date">5 May 2026</span>
+      <div class="notice-title">Annual Sports Day Registration Open for All Classes</div>
+      <span class="notice-tag">EVENTS</span>
+    </div>
+    <div class="notice-card">
+      <span class="notice-date">1 May 2026</span>
+      <div class="notice-title">Merit Scholarship Applications Invited — Last Date 31 May</div>
+      <span class="notice-tag">SCHOLARSHIPS</span>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY STRIP -->
+<div class="section" style="padding-bottom: 0;">
+  <div class="section-header">
+    <span class="section-tag">Campus Life</span>
+    <div class="section-title">Life at OAF</div>
+    <div class="section-line"></div>
+  </div>
+</div>
+<div class="gallery-strip">
+  <div class="gallery-cell" style="background:#1a2e4a;"><span>🏫</span><p>Main Campus</p></div>
+  <div class="gallery-cell" style="background:#1e3a26;"><span>⚽</span><p>Sports Ground</p></div>
+  <div class="gallery-cell" style="background:#2e1a1a;"><span>🔬</span><p>Science Lab</p></div>
+  <div class="gallery-cell" style="background:#1a2030;"><span>📖</span><p>Library</p></div>
+  <div class="gallery-cell" style="background:#2a1e10;"><span>🎭</span><p>Cultural Hall</p></div>
+  <div class="gallery-cell" style="background:#0e2a2a;"><span>💻</span><p>Computer Lab</p></div>
+  <div class="gallery-cell" style="background:#2a1a2a;"><span>🎨</span><p>Art Room</p></div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+  <div class="about-split">
+    <div>
+      <div class="about-crest">
+        <span class="crest-year">Est. 1987</span>
+        <span class="crest-initial">O</span>
+        <span class="crest-motto">Vidya Paramo Dharmah</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Our Mission &amp; Values</h2>
+      <p>The OAF Public Inter College has been a pillar of quality education in the region for over three decades, nurturing thousands of students into responsible citizens and professionals.</p>
+      <div class="about-values">
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Academic Excellence</strong><span>Rigorous curriculum aligned with U.P. Board standards</span></div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header id="home" class="hero-bg h-screen flex items-center text-white">
-        <div class="max-w-7xl mx-auto px-6 pt-20">
-            <div class="max-w-2xl">
-                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-sm mb-6">
-                    <span class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></span>
-                    Affiliated to U.P. Board
-                </div>
-                <h2 class="text-6xl md:text-7xl font-bold leading-tight mb-6">
-                    Shaping Future Leaders Since 1998
-                </h2>
-                <p class="text-xl mb-10 text-white/90">
-                    The Oaf Public Inter College provides quality education from Class 6th to 12th with a perfect blend of academics, values &amp; co-curricular excellence.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#admissions" 
-                       class="px-8 py-4 bg-white text-blue-900 font-semibold rounded-xl hover:bg-blue-100 transition text-lg inline-flex items-center gap-3">
-                        <span>Apply Now 2026-27</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                    <a href="#about" 
-                       class="px-8 py-4 border-2 border-white font-semibold rounded-xl hover:bg-white/10 transition text-lg">
-                        Learn More
-                    </a>
-                </div>
-            </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Character Building</strong><span>Values, discipline, and moral education at the core</span></div>
         </div>
-
-        <!-- Quick Stats -->
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-12 text-center">
-            <div>
-                <div class="text-4xl font-bold">1500+</div>
-                <div class="text-sm opacity-75">Students</div>
-            </div>
-            <div>
-                <div class="text-4xl font-bold">85+</div>
-                <div class="text-sm opacity-75">Faculty</div>
-            </div>
-            <div>
-                <div class="text-4xl font-bold">98%</div>
-                <div class="text-sm opacity-75">Pass Rate</div>
-            </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Inclusive Learning</strong><span>Affordable quality education for every family</span></div>
         </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div>
-                    <h3 class="text-blue-600 font-semibold mb-3">ESTD. 1998</h3>
-                    <h2 class="text-5xl font-bold text-gray-900 leading-tight mb-6">
-                        Excellence in Education at The Oaf
-                    </h2>
-                    <p class="text-lg text-gray-600 mb-8">
-                        Located in the heart of Oaf, we are a premier public intermediate college dedicated to nurturing young minds through holistic education. Our mission is to create responsible citizens and future leaders.
-                    </p>
-                    <div class="space-y-6">
-                        <div class="flex gap-5">
-                            <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl">🎯</div>
-                            <div>
-                                <h4 class="font-semibold">Vision</h4>
-                                <p class="text-gray-600">To become a center of academic excellence and character building.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-5">
-                            <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-2xl">🌱</div>
-                            <div>
-                                <h4 class="font-semibold">Mission</h4>
-                                <p class="text-gray-600">Empowering every student with knowledge, skills and values.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="rounded-3xl overflow-hidden shadow-2xl">
-                    <img src="https://picsum.photos/id/1016/800/600" alt="School Campus" class="w-full h-full object-cover">
-                </div>
-            </div>
+        <div class="value-row">
+          <div class="value-dot"></div>
+          <div class="value-text"><strong>Holistic Growth</strong><span>Sports, arts, and co-curricular alongside academics</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</div>
 
-    <!-- Academics -->
-    <section id="academics" class="py-20 bg-gray-100">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4">Our Academic Streams</h2>
-                <p class="text-gray-600 max-w-md mx-auto">From foundational education to specialized intermediate streams</p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Class 6-8 -->
-                <div class="bg-white rounded-3xl p-8 card-hover">
-                    <div class="h-2 bg-amber-500 rounded-t-3xl -mt-8 mb-6"></div>
-                    <h3 class="text-2xl font-bold mb-2">Junior Section</h3>
-                    <p class="text-4xl font-semibold text-amber-600 mb-6">Classes 6–8</p>
-                    <ul class="space-y-3 text-gray-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Strong foundation in core subjects</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Activity-based learning</li>
-                    </ul>
-                </div>
-                
-                <!-- Class 9-10 -->
-                <div class="bg-white rounded-3xl p-8 card-hover relative">
-                    <div class="absolute -top-4 right-8 bg-blue-700 text-white text-xs font-bold px-4 py-1 rounded-full">Most Popular</div>
-                    <div class="h-2 bg-blue-700 rounded-t-3xl -mt-8 mb-6"></div>
-                    <h3 class="text-2xl font-bold mb-2">High School</h3>
-                    <p class="text-4xl font-semibold text-blue-600 mb-6">Classes 9–10</p>
-                    <ul class="space-y-3 text-gray-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Science &amp; Mathematics</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Social Studies &amp; English</li>
-                    </ul>
-                </div>
-                
-                <!-- Class 11-12 -->
-                <div class="bg-white rounded-3xl p-8 card-hover">
-                    <div class="h-2 bg-emerald-500 rounded-t-3xl -mt-8 mb-6"></div>
-                    <h3 class="text-2xl font-bold mb-2">Intermediate</h3>
-                    <p class="text-4xl font-semibold text-emerald-600 mb-6">Classes 11–12</p>
-                    <ul class="space-y-3 text-gray-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Science (PCM / PCB)</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Commerce &amp; Arts</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Facilities -->
-    <section id="facilities" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">World-Class Facilities</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="text-center">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center text-4xl mb-4">📚</div>
-                    <h4 class="font-semibold">Smart Library</h4>
-                </div>
-                <div class="text-center">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center text-4xl mb-4">⚗️</div>
-                    <h4 class="font-semibold">Science Labs</h4>
-                </div>
-                <div class="text-center">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center text-4xl mb-4">🏟️</div>
-                    <h4 class="font-semibold">Sports Ground</h4>
-                </div>
-                <div class="text-center">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-2xl flex items-center justify-center text-4xl mb-4">💻</div>
-                    <h4 class="font-semibold">Computer Lab</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Admissions -->
-    <section id="admissions" class="py-20 bg-blue-900 text-white">
-        <div class="max-w-7xl mx-auto px-6 text-center">
-            <h2 class="text-5xl font-bold mb-6">Admissions Open for 2026-27</h2>
-            <p class="text-xl mb-10 max-w-2xl mx-auto">Limited seats available. Register before 30th June 2026.</p>
-            <button onclick="alert('Thank you! Our admission team will contact you shortly.')"
-                    class="bg-white text-blue-900 px-12 py-5 rounded-2xl text-xl font-semibold hover:scale-105 transition">
-                Start Application →
-            </button>
-            <p class="mt-8 text-sm opacity-75">For queries: +91 98765 43210 | admissions@oafpublic.edu.in</p>
-        </div>
-    </section>
-
-    <!-- Gallery -->
-    <section id="gallery" class="py-20 bg-gray-100">
-        <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-4xl font-bold text-center mb-12">Campus Life</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <img src="https://picsum.photos/id/1015/600/400" alt="Campus" class="rounded-3xl shadow-md hover:scale-105 transition">
-                <img src="https://picsum.photos/id/133/600/400" alt="Students" class="rounded-3xl shadow-md hover:scale-105 transition">
-                <img src="https://picsum.photos/id/201/600/400" alt="Lab" class="rounded-3xl shadow-md hover:scale-105 transition">
-                <img src="https://picsum.photos/id/251/600/400" alt="Sports" class="rounded-3xl shadow-md hover:scale-105 transition">
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer / Contact -->
-    <footer id="contact" class="bg-gray-900 text-gray-300">
-        <div class="max-w-7xl mx-auto px-6 py-16">
-            <div class="grid md:grid-cols-4 gap-10">
-                <div>
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white text-3xl font-bold">O</div>
-                        <div class="text-white">
-                            <span class="font-bold text-2xl">The Oaf Public</span><br>
-                            <span class="text-sm">Inter College</span>
-                        </div>
-                    </div>
-                    <p class="text-sm">Nurturing Excellence Since 1998</p>
-                </div>
-                <div>
-                    <h5 class="font-semibold text-white mb-4">Quick Links</h5>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#" class="hover:text-white">Academic Calendar</a></li>
-                        <li><a href="#" class="hover:text-white">Fee Structure</a></li>
-                        <li><a href="#" class="hover:text-white">Rules &amp; Regulations</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="font-semibold text-white mb-4">Contact Us</h5>
-                    <p class="text-sm leading-relaxed">
-                        Village &amp; Post - Oaf<br>
-                        District - Mainpuri, U.P.<br>
-                        Phone: +91 98765 43210<br>
-                        Email: info@oafpublic.edu.in
-                    </p>
-                </div>
-                <div>
-                    <h5 class="font-semibold text-white mb-4">Follow Us</h5>
-                    <div class="flex gap-6 text-2xl">
-                        <i class="fa-brands fa-facebook hover:text-blue-400 cursor-pointer"></i>
-                        <i class="fa-brands fa-instagram hover:text-pink-400 cursor-pointer"></i>
-                        <i class="fa-brands fa-youtube hover:text-red-500 cursor-pointer"></i>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-xs">
-                © 2026 The Oaf Public Inter College. All Rights Reserved. | Designed as sample by Grok
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Simple smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                if (this.getAttribute('href') !== '#') {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-        
-        // Tailwind script already loaded
-        console.log('%cThe Oaf Public Inter College Sample Website Loaded Successfully!', 'color:#1e40af; font-weight:bold');
-    </script>
-</body>
-</html>
+<!-- FOOTER -->
+<footer>
+  <strong>The OAF Public Inter College</strong>
+  <p>
+    📍 [School Address], Uttar Pradesh &nbsp;|&nbsp;
+    📞 <a href="tel:+910000000000">+91 00000 00000</a> &nbsp;|&nbsp;
+    ✉ <a href="mailto:info@oafcollege.edu.in">info@oafcollege.edu.in</a>
+  </p>
+  <p style="margin-top: 12px; font-size: 11px; color: #4a5f73;">Affiliated to U.P. Board of High School &amp; Intermediate Education, Prayagraj &nbsp;·&nbsp; © 2026 OAF Public Inter College. All rights reserved.</p>
+</footer>
